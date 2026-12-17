@@ -1,0 +1,33 @@
+{
+  "name": "Classroom exit door (demo rule pack)",
+  "note": "Demonstration limits chosen by the team, not taken from a named building code. Replace with an expert-validated rule pack for a real standard.",
+  "relative_uncertainty": 0.04,
+  "questions": {
+    "door_obstructed": {
+      "prompt": "Look at the door in this image. Is anything (furniture, boxes, chairs or other objects) placed in front of the door so that it would block someone walking through it?",
+      "objects": ["door"]
+    },
+    "exit_sign_visible": {
+      "prompt": "Is there an EXIT sign visible above or on the door in this image?",
+      "objects": ["door"]
+    },
+    "door_damaged": {
+      "prompt": "Does the door in this image show visible damage such as cracks, broken glass, holes, or a missing or broken handle?",
+      "objects": ["door"]
+    }
+  },
+  "rules": [
+    {"id": "door_width", "text": "Exit door width at least 0.90 m", "type": "measurement",
+     "source": "automatic", "kind": "closed door", "field": "width_m", "op": ">=", "limit": 0.90, "select": "largest"},
+    {"id": "door_height", "text": "Exit door height at least 2.00 m", "type": "measurement",
+     "source": "automatic", "kind": "closed door", "field": "height_m", "op": ">=", "limit": 2.00, "select": "largest"},
+    {"id": "door_clear", "text": "Exit door not obstructed", "type": "observation",
+     "question": "door_obstructed", "pass_if": "no"},
+    {"id": "exit_sign", "text": "Exit sign visible at the door", "type": "observation",
+     "question": "exit_sign_visible", "pass_if": "yes"},
+    {"id": "door_condition", "text": "Door free of visible damage", "type": "observation",
+     "question": "door_damaged", "pass_if": "no"},
+    {"id": "exit_ok", "text": "Exit door overall", "type": "all",
+     "rules": ["door_width", "door_height", "door_clear", "exit_sign", "door_condition"]}
+  ]
+}

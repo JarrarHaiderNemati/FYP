@@ -1,0 +1,351 @@
+{
+ "note": "Labels by visual inspection on 2026-12-15, to be confirmed by the team. yes = defect present, no = absent, null = ambiguous (excluded from scoring). Questions not listed for a photo do not apply.",
+ "labels": {
+  "drawing_new_10.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_11.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_12.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_13.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_14.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_15.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_16.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_02.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_03.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "drawing_new_04.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "drawing_new_05.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "drawing_new_06.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "drawing_new_07.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "drawing_new_08.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "drawing_new_09.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_10.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_11.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_12.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "upper_lounge_13.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_14.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_15.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_03.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": null,
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_04.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "yes",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_05.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "yes",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_06.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_07.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_08.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_lounge_09.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_10.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_11.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_12.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_13.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "upper_room_14.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "upper_room_15.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "yes",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": null
+  },
+  "upper_room_16.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_17.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_18.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "upper_room_19.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "upper_room_20.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no",
+   "door_obstructed": "no",
+   "door_damaged": "no"
+  },
+  "upper_room_03.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_04.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_05.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_06.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_07.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_08.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  },
+  "upper_room_09.jpg": {
+   "exposed_wiring": "no",
+   "trip_hazard": "no",
+   "wall_hole": "no",
+   "moisture_stain": "no",
+   "ceiling_damage": "no"
+  }
+ }
+}

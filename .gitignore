@@ -1,0 +1,42 @@
+# Allow-list: everything is ignored except the project's own code and docs.
+# Photos, videos, 3D outputs, model weights and environments stay on the laptop.
+/*
+!/.gitignore
+!/README.md
+!/GEOMETRY_GUIDE.md
+!/OMEGA_SETUP.md
+!/*.py
+!/*.command
+!/*.sh
+!/app.py
+!/measurement_template.html
+!/viewer_template.html
+!/rule_packs/
+!/tests/
+!/omega/
+!/docs/
+!/eval_data/
+!/.streamlit/
+
+# never upload these, even inside allowed folders
+.venv/
+__pycache__/
+.DS_Store
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mov
+*.mp4
+*.npz
+*.npy
+*.ply
+*.zip
+*.docx
+*.pptx
+*.log
+.env
+*.key
+*token*
+docs/figures/
+docs/previous_versions_16dec/

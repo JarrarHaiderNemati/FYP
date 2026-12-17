@@ -1,0 +1,326 @@
+{
+ "name": "Indoor inspection — published standards (v1)",
+ "note": "Limits are taken from named standards. ADA applies to commercial/public spaces in the USA and is used here as a documented reference, not as Pakistani law. CDA limits marked verified=false come from secondary summaries and must be checked against the ICT Residential Sectors Zoning (Building Control) Regulations 2020, S.R.O. 1575(I)/2019 before use. Phone video only sees visible defects. Decision support, not certification.",
+ "relative_uncertainty": 0.04,
+ "questions": {
+  "door_obstructed": {
+   "prompt": "Look at the door in this image. Is anything (furniture, boxes, chairs or other objects) placed in front of the door so that it would block someone walking through it?",
+   "objects": [
+    "door"
+   ]
+  },
+  "exit_sign_visible": {
+   "prompt": "Is there an EXIT sign visible above or on the door in this image?",
+   "objects": [
+    "door"
+   ]
+  },
+  "door_damaged": {
+   "prompt": "Does the door in this image show clearly visible damage: broken or cracked glass, holes, a split or broken panel, or a missing handle? Ordinary scuffs and worn paint do not count.",
+   "objects": [
+    "door"
+   ]
+  },
+  "exposed_wiring": {
+   "prompt": "Are there any exposed electrical wires visible in this image, such as bare or loose wires, a switch or socket with its cover missing, or a damaged electrical box?",
+   "objects": [
+    "wall"
+   ]
+  },
+  "trip_hazard": {
+   "prompt": "Is there a visible trip hazard on the floor in this image, such as a broken or raised tile, a hole or uneven step in the floor, or cables lying across a walking path?",
+   "objects": [
+    "floor"
+   ]
+  },
+  "wall_hole": {
+   "prompt": "Is there a hole in a wall in this image larger than about 5 cm (2 inches) across, or a large crack?",
+   "objects": [
+    "wall"
+   ]
+  },
+  "moisture_stain": {
+   "prompt": "Are there visible water stains, damp patches, peeling paint from moisture, or mould-like growth on the walls or ceiling in this image?",
+   "objects": [
+    "wall",
+    "ceiling"
+   ]
+  },
+  "ceiling_damage": {
+   "prompt": "Is the ceiling in this image visibly damaged, for example missing, broken or sagging ceiling tiles, holes, or hanging material?",
+   "objects": [
+    "ceiling"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "ada_door_clear_width",
+   "text": "Door clear width at least 815 mm — automatic outline (upper bound)",
+   "type": "measurement",
+   "source": "automatic",
+   "kind": "closed door",
+   "field": "width_m",
+   "per_leaf": true,
+   "subtract_m": 0.06,
+   "op": ">=",
+   "limit": 0.815,
+   "select": "largest",
+   "standard": "ADA 2010 Standards",
+   "clause": "404.2.3",
+   "requirement": "Clear opening 32 in (815 mm) min, door open 90°, face of door to stop; for a pair, one leaf. The automatic outline includes the jamb, so per-leaf width minus 60 mm (door + stop) is an upper bound; up to 120 mm more may be jamb. Decides only when both bounds agree.",
+   "applies_to": [
+    "commercial"
+   ],
+   "bound": "upper",
+   "bound_allowance_m": 0.12
+  },
+  {
+   "id": "ada_door_clear_width_leaf",
+   "text": "Door clear width at least 815 mm — clicked leaf edges",
+   "type": "measurement",
+   "source": "manual",
+   "name_prefix": "door width (leaves",
+   "divide_by": 2,
+   "subtract_m": 0.06,
+   "op": ">=",
+   "limit": 0.815,
+   "standard": "ADA 2010 Standards",
+   "clause": "404.2.3",
+   "requirement": "Leaf-to-leaf width of the pair clicked on the measurement page, halved, minus 60 mm for door thickness and stop.",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "ada_door_height",
+   "text": "Door opening height at least 2030 mm — automatic outline (upper bound)",
+   "type": "measurement",
+   "source": "automatic",
+   "kind": "closed door",
+   "field": "height_m",
+   "op": ">=",
+   "limit": 2.03,
+   "select": "largest",
+   "standard": "ADA 2010 Standards",
+   "clause": "307.4",
+   "requirement": "Vertical clearance 80 in (2030 mm) min along circulation paths.",
+   "applies_to": [
+    "commercial"
+   ],
+   "bound": "upper",
+   "bound_allowance_m": 0.1
+  },
+  {
+   "id": "ada_door_height_leaf",
+   "text": "Door opening height at least 2030 mm — clicked leaf top to floor",
+   "type": "measurement",
+   "source": "manual",
+   "name_prefix": "door height",
+   "op": ">=",
+   "limit": 2.03,
+   "standard": "ADA 2010 Standards",
+   "clause": "307.4",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "ada_hardware_min",
+   "text": "Door handle at least 865 mm above the floor",
+   "type": "measurement",
+   "source": "manual",
+   "name": "door handle height",
+   "field": "value",
+   "op": ">=",
+   "limit": 0.865,
+   "standard": "ADA 2010 Standards",
+   "clause": "404.2.7",
+   "requirement": "Operable parts of door hardware 34 in (865 mm) min and 48 in (1220 mm) max above the floor.",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "ada_hardware_max",
+   "text": "Door handle at most 1220 mm above the floor",
+   "type": "measurement",
+   "source": "manual",
+   "name": "door handle height",
+   "field": "value",
+   "op": "<=",
+   "limit": 1.22,
+   "standard": "ADA 2010 Standards",
+   "clause": "404.2.7",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "ada_route_width",
+   "text": "Walking route / aisle clear width at least 915 mm",
+   "type": "measurement",
+   "source": "manual",
+   "name": "aisle width",
+   "field": "value",
+   "op": ">=",
+   "limit": 0.915,
+   "standard": "ADA 2010 Standards",
+   "clause": "403.5.1",
+   "requirement": "Clear width of walking surfaces 36 in (915 mm) min (may narrow to 32 in for 24 in length).",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "cda_room_height",
+   "text": "Habitable room height at least 2.59 m (8 ft 6 in)",
+   "type": "measurement",
+   "source": "manual",
+   "field": "value",
+   "op": ">=",
+   "limit": 2.59,
+   "verified": false,
+   "standard": "CDA — ICT Residential Sectors Zoning (Building Control) Regulations",
+   "clause": "minimum space standards (schedule)",
+   "requirement": "Secondary sources give 8 ft 6 in to 9 ft; confirm the figure in S.R.O. 1575(I)/2019. Automatic value is a lower bound (highest points above the fitted floor plane): it can PASS, never FAIL.",
+   "applies_to": [
+    "residential"
+   ],
+   "name_prefix": "room height"
+  },
+  {
+   "id": "cda_room_area",
+   "text": "Habitable room floor area at least 9.29 m² (100 sq ft)",
+   "type": "measurement",
+   "source": "manual",
+   "name": "room area",
+   "field": "value",
+   "op": ">=",
+   "limit": 9.29,
+   "verified": false,
+   "standard": "CDA — ICT Residential Sectors Zoning (Building Control) Regulations",
+   "clause": "minimum space standards (schedule)",
+   "requirement": "Habitable rooms (bedroom, drawing, lounge) 100 sq ft min per secondary summaries; confirm in the official schedule.",
+   "applies_to": [
+    "residential"
+   ]
+  },
+  {
+   "id": "nspire_exposed_wiring",
+   "text": "No exposed electrical conductors",
+   "type": "observation",
+   "question": "exposed_wiring",
+   "pass_if": "no",
+   "standard": "HUD NSPIRE",
+   "clause": "Electrical – Conductor, Outlet and Switch: exposed electrical conductor",
+   "requirement": "Conductor not enclosed or properly insulated (damaged sheathing, open port, missing cover, gap > 1/4 in). Correct within 24 hours.",
+   "severity": "Life-Threatening"
+  },
+  {
+   "id": "nspire_trip_hazard",
+   "text": "No trip hazards on walking surfaces",
+   "type": "observation",
+   "question": "trip_hazard",
+   "pass_if": "no",
+   "standard": "HUD NSPIRE",
+   "clause": "Trip Hazard",
+   "requirement": "Unintended vertical difference of 3/4 in (19 mm) or more, or horizontal gap of 2 in (51 mm) or more across the path. Correct within 30 days. Video can flag visible hazards but cannot measure 19 mm reliably.",
+   "severity": "Moderate"
+  },
+  {
+   "id": "nspire_wall_damage",
+   "text": "No large holes or cracks in walls",
+   "type": "observation",
+   "question": "wall_hole",
+   "pass_if": "no",
+   "standard": "HUD NSPIRE",
+   "clause": "Wall – Interior: damaged",
+   "requirement": "Hole larger than 2 in (51 mm) in diameter, or holes adding up to more than 6 × 6 in."
+  },
+  {
+   "id": "nspire_ceiling_damage",
+   "text": "Ceiling not visibly damaged",
+   "type": "observation",
+   "question": "ceiling_damage",
+   "pass_if": "no",
+   "standard": "HUD NSPIRE",
+   "clause": "Ceiling – Interior",
+   "verified": false,
+   "requirement": "Damaged, missing or sagging ceiling components; check deficiency criteria in the NSPIRE Ceiling standard."
+  },
+  {
+   "id": "moisture_free",
+   "text": "No visible water stains, damp or mould-like growth",
+   "type": "observation",
+   "question": "moisture_stain",
+   "pass_if": "no",
+   "standard": "Visual assessment",
+   "clause": "(NSPIRE Leak / Mold-like substance standards — to cite)",
+   "verified": false
+  },
+  {
+   "id": "door_condition",
+   "text": "Door free of clear damage",
+   "type": "observation",
+   "question": "door_damaged",
+   "pass_if": "no",
+   "standard": "HUD NSPIRE",
+   "clause": "Door – General",
+   "verified": false
+  },
+  {
+   "id": "egress_clear",
+   "text": "Exit door not obstructed",
+   "type": "observation",
+   "question": "door_obstructed",
+   "pass_if": "no",
+   "standard": "Spatial assessment",
+   "clause": "means of egress kept free of obstructions (cite NFPA 101 / local fire code)",
+   "verified": false
+  },
+  {
+   "id": "exit_sign",
+   "text": "Exit sign visible at the exit door",
+   "type": "observation",
+   "question": "exit_sign_visible",
+   "pass_if": "yes",
+   "standard": "Fire code (exit marking)",
+   "clause": "cite NFPA 101 / local fire code",
+   "verified": false,
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "door_overall",
+   "text": "Door — all checks",
+   "type": "all",
+   "rules": [
+    "ada_door_clear_width",
+    "ada_door_clear_width_leaf",
+    "ada_door_height",
+    "ada_door_height_leaf",
+    "ada_hardware_min",
+    "ada_hardware_max",
+    "door_condition",
+    "egress_clear",
+    "exit_sign"
+   ]
+  },
+  {
+   "id": "room_overall",
+   "text": "Room condition — all checks",
+   "type": "all",
+   "rules": [
+    "cda_room_height",
+    "cda_room_area",
+    "nspire_exposed_wiring",
+    "nspire_trip_hazard",
+    "nspire_wall_damage",
+    "nspire_ceiling_damage",
+    "moisture_free"
+   ]
+  }
+ ]
+}

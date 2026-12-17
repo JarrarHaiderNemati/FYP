@@ -1,0 +1,279 @@
+{
+ "name": "Pakistan — Building Code of Pakistan, Fire Safety Provisions 2016",
+ "note": "All limits are quoted from the Building Code of Pakistan – Fire Safety Provisions 2016 (Pakistan Engineering Council, S.R.O. 1073(I)/2016; adopted by CDA for Islamabad). Copy: docs/standards/. One- and two-family dwellings follow the same provisions (Section 14.11). This is a fire and life-safety code: door handle height and room size are not covered (use the standards_v1 pack). Phone video only sees visible conditions. Decision support, not certification.",
+ "relative_uncertainty": 0.04,
+ "questions": {
+  "door_obstructed": {
+   "prompt": "Look at the door in this image. Is anything (furniture, boxes, chairs or other objects) placed in front of the door so that it would block someone walking through it?",
+   "objects": [
+    "door"
+   ]
+  },
+  "exit_sign_visible": {
+   "prompt": "Is there an EXIT sign visible above or on the door in this image?",
+   "objects": [
+    "door"
+   ]
+  },
+  "extinguisher_clear": {
+   "prompt": "Is there a fire extinguisher in this image that is clearly visible and not hidden or blocked by furniture, boxes or other objects?",
+   "objects": [
+    "fire extinguisher",
+    "extinguisher"
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "bcp_door_width",
+   "text": "Exit door clear width at least 810 mm — automatic outline (upper bound)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.9.1.4.2",
+   "requirement": "Door openings in means of egress not less than 32 in (810 mm) clear width; for a pair, at least one leaf. Measured at the narrowest point with the door fully open (10.9.1.4.1). The automatic outline includes the jamb, so per-leaf width minus 60 mm is an upper bound; decides only when both bounds agree.",
+   "applies_to": [
+    "residential",
+    "commercial"
+   ],
+   "source": "automatic",
+   "kind": "closed door",
+   "field": "width_m",
+   "per_leaf": true,
+   "subtract_m": 0.06,
+   "op": ">=",
+   "limit": 0.81,
+   "select": "largest",
+   "bound": "upper",
+   "bound_allowance_m": 0.12
+  },
+  {
+   "id": "bcp_door_width_leaf",
+   "text": "Exit door clear width at least 810 mm — clicked leaf edges",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.9.1.4.2",
+   "requirement": "Leaf-to-leaf width of the pair clicked on the measurement page, halved, minus 60 mm for door thickness and stop.",
+   "applies_to": [
+    "residential",
+    "commercial"
+   ],
+   "source": "manual",
+   "name_prefix": "door width (leaves",
+   "divide_by": 2,
+   "subtract_m": 0.06,
+   "op": ">=",
+   "limit": 0.81
+  },
+  {
+   "id": "bcp_headroom",
+   "text": "Headroom on escape routes at least 2285 mm (7 ft 6 in)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.5.1",
+   "requirement": "Means of egress shall provide headroom not less than 7 ft 6 in (2285 mm); projections from the ceiling not less than 6 ft 8 in (2030 mm) above the finished floor. Automatic room height is a lower bound: it can PASS, never FAIL.",
+   "applies_to": [
+    "residential",
+    "commercial"
+   ],
+   "source": "manual",
+   "name_prefix": "room height",
+   "field": "value",
+   "op": ">=",
+   "limit": 2.285
+  },
+  {
+   "id": "bcp_egress_width",
+   "text": "Escape route width at least 915 mm",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.10.5.3.1",
+   "requirement": "Width of any means of egress not less than 36 in (915 mm) where no other minimum is given. Measure with the name \"aisle width\" on the measurement page.",
+   "applies_to": [
+    "residential",
+    "commercial"
+   ],
+   "source": "manual",
+   "name": "aisle width",
+   "field": "value",
+   "op": ">=",
+   "limit": 0.915
+  },
+  {
+   "id": "bcp_corridor_width",
+   "text": "Corridor clear width at least 1200 mm (occupant load 50 or more)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.10.2.5.2",
+   "requirement": "Clear width of any corridor or passageway serving 50 or more occupants not less than 1200 mm. Measure with the name \"corridor width\".",
+   "applies_to": [
+    "commercial"
+   ],
+   "source": "manual",
+   "name": "corridor width",
+   "field": "value",
+   "op": ">=",
+   "limit": 1.2
+  },
+  {
+   "id": "bcp_stair_width_house",
+   "text": "Staircase width at least 1.0 m (one- and two-family dwellings)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.16.5 (1)",
+   "requirement": "Minimum staircase width 1.0 m (3.25 ft) for one- to two-family dwellings. Measure with the name \"stair width\".",
+   "applies_to": [
+    "residential"
+   ],
+   "source": "manual",
+   "name": "stair width",
+   "field": "value",
+   "op": ">=",
+   "limit": 1.0
+  },
+  {
+   "id": "bcp_stair_width_other",
+   "text": "Staircase width at least 1.5 m (educational, business and other buildings)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.16.5 (4), (6)",
+   "requirement": "Minimum staircase width 1.5 m (4.9 ft) for educational buildings up to 30 m and all other buildings; 2.0 m for assembly and health care.",
+   "applies_to": [
+    "commercial"
+   ],
+   "source": "manual",
+   "name": "stair width",
+   "field": "value",
+   "op": ">=",
+   "limit": 1.5
+  },
+  {
+   "id": "bcp_riser_house",
+   "text": "Stair riser at most 190 mm (residential)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.16.8",
+   "requirement": "Maximum riser height 190 mm (7.5 in) for residential buildings; at most 15 risers per flight. Measure with the name \"riser height\".",
+   "applies_to": [
+    "residential"
+   ],
+   "source": "manual",
+   "name": "riser height",
+   "field": "value",
+   "op": "<=",
+   "limit": 0.19
+  },
+  {
+   "id": "bcp_riser_other",
+   "text": "Stair riser at most 150 mm (other buildings)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.16.8",
+   "requirement": "Maximum riser height 150 mm (6 in) for buildings other than residential.",
+   "applies_to": [
+    "commercial"
+   ],
+   "source": "manual",
+   "name": "riser height",
+   "field": "value",
+   "op": "<=",
+   "limit": 0.15
+  },
+  {
+   "id": "bcp_tread_house",
+   "text": "Stair tread at least 250 mm (residential)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.16.6",
+   "requirement": "Minimum tread width without nosing 250 mm for internal staircases of residential buildings. Measure with the name \"tread depth\".",
+   "applies_to": [
+    "residential"
+   ],
+   "source": "manual",
+   "name": "tread depth",
+   "field": "value",
+   "op": ">=",
+   "limit": 0.25
+  },
+  {
+   "id": "bcp_tread_other",
+   "text": "Stair tread at least 300 mm (other buildings)",
+   "type": "measurement",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.16.6",
+   "requirement": "Minimum tread width without nosing 300 mm (12 in) for assembly, hotels, educational, business and other buildings.",
+   "applies_to": [
+    "commercial"
+   ],
+   "source": "manual",
+   "name": "tread depth",
+   "field": "value",
+   "op": ">=",
+   "limit": 0.3
+  },
+  {
+   "id": "bcp_egress_clear",
+   "text": "Exit door / escape route not obstructed",
+   "type": "observation",
+   "question": "door_obstructed",
+   "pass_if": "no",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "4.2.3.1.1",
+   "requirement": "In every occupied building, means of egress from all parts of the building shall be maintained free and unobstructed.",
+   "severity": "Life-Threatening"
+  },
+  {
+   "id": "bcp_exit_sign",
+   "text": "EXIT sign visible at the exit door",
+   "type": "observation",
+   "question": "exit_sign_visible",
+   "pass_if": "yes",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "10.15.1.1, 10.15.1.3",
+   "requirement": "Exits shall be marked by an approved sign readily visible from any direction of exit access; signage at each exit door shall read EXIT.",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "bcp_extinguisher",
+   "text": "Fire extinguisher visible and not blocked",
+   "type": "observation",
+   "question": "extinguisher_clear",
+   "pass_if": "yes",
+   "standard": "Building Code of Pakistan – Fire Safety Provisions 2016 (PEC, S.R.O. 1073(I)/2016)",
+   "clause": "9.6.3.1.3.3.1",
+   "requirement": "Fire extinguishers shall not be obstructed or obscured from view. Whether an extinguisher is required depends on the occupancy (Section 9.6); a \"no\" may mean none is installed in the filmed area.",
+   "applies_to": [
+    "commercial"
+   ]
+  },
+  {
+   "id": "bcp_exit_overall",
+   "text": "Exit route — all checks (BCP 2016)",
+   "type": "all",
+   "rules": [
+    "bcp_door_width",
+    "bcp_door_width_leaf",
+    "bcp_headroom",
+    "bcp_egress_width",
+    "bcp_corridor_width",
+    "bcp_egress_clear",
+    "bcp_exit_sign",
+    "bcp_extinguisher"
+   ]
+  },
+  {
+   "id": "bcp_stairs_overall",
+   "text": "Staircase — all checks (BCP 2016)",
+   "type": "all",
+   "rules": [
+    "bcp_stair_width_house",
+    "bcp_stair_width_other",
+    "bcp_riser_house",
+    "bcp_riser_other",
+    "bcp_tread_house",
+    "bcp_tread_other"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "spaces": 4,
+ "house_spaces": 3,
+ "bedroom_img_ratio": 1.079,
+ "quality": [
+  [
+   "VGGT-1B · classroom door",
+   1.27
+  ],
+  [
+   "VGGT-1B · classroom",
+   2.65
+  ],
+  [
+   "VGGT-Ω · classroom door",
+   0.79
+  ],
+  [
+   "VGGT-Ω · classroom",
+   1.51
+  ],
+  [
+   "VGGT-Ω · Bedroom (video 1)",
+   1.23
+  ],
+  [
+   "VGGT-Ω · Bedroom (video 2, blurry)",
+   4.25
+  ],
+  [
+   "VGGT-Ω · Drawing room",
+   0.54
+  ],
+  [
+   "VGGT-Ω · Lounge (video 1)",
+   2.08
+  ],
+  [
+   "VGGT-Ω · Lounge (video 2, fast)",
+   3.08
+  ]
+ ],
+ "quality_takeaway": "VGGT-Ω halves the classroom error; house rooms range 0.5–4.2%, and slow, sharp videos are the difference.",
+ "data_rows": [
+  [
+   "Space",
+   "Captured",
+   "Used for",
+   "Ground truth"
+  ],
+  [
+   "Classroom (commercial)",
+   "2 phone videos",
+   "3D quality, objects, rules",
+   "Object list by eye"
+  ],
+  [
+   "Classroom double door",
+   "1 video, 4 taped frames",
+   "Measurement accuracy",
+   "Tape: 1.75 × 2.10 m"
+  ],
+  [
+   "Bedroom (residential)",
+   "2 videos + 18 photos",
+   "3D, objects, defects",
+   "Defect labels"
+  ],
+  [
+   "Lounge + stairs (residential)",
+   "2 videos + 13 photos",
+   "3D, objects, defects",
+   "Damp stains labelled"
+  ],
+  [
+   "Drawing room (residential)",
+   "1 video + 15 photos",
+   "3D, objects, defects",
+   "Defect labels"
+  ]
+ ],
+ "object_rows": [
+  [
+   "Bedroom object",
+   "Really there",
+   "System found"
+  ],
+  [
+   "bed",
+   "1",
+   "1"
+  ],
+  [
+   "sofa",
+   "1",
+   "1"
+  ],
+  [
+   "television",
+   "1",
+   "2"
+  ],
+  [
+   "door",
+   "2",
+   "8"
+  ],
+  [
+   "lamp",
+   "3",
+   "6"
+  ],
+  [
+   "ceiling fan",
+   "0",
+   "8"
+  ],
+  [
+   "All instances",
+   "—",
+   "87"
+  ]
+ ],
+ "vlm_rows": [
+  [
+   "Question",
+   "Answer",
+   "Agreement",
+   "Correct?"
+  ],
+  [
+   "Classroom: Exit blocked?",
+   "no",
+   "100%",
+   "yes"
+  ],
+  [
+   "Classroom: Exit sign visible?",
+   "yes",
+   "80%",
+   "yes"
+  ],
+  [
+   "Classroom: Door damaged?",
+   "unclear",
+   "60%",
+   "refused"
+  ],
+  [
+   "Classroom: Exposed wiring?",
+   "no",
+   "100%",
+   "yes"
+  ],
+  [
+   "Classroom: Trip hazard?",
+   "no",
+   "100%",
+   "yes"
+  ],
+  [
+   "Classroom: Hole in wall?",
+   "no",
+   "80%",
+   "yes"
+  ],
+  [
+   "Classroom: Damp / stains?",
+   "no",
+   "100%",
+   "yes"
+  ],
+  [
+   "Classroom: Ceiling damaged?",
+   "no",
+   "100%",
+   "yes"
+  ]
+ ],
+ "vlm_note": "House photo test (46 labelled photos) is set up; it runs once the local Qwen server is back. The classroom door question was refused (“unclear”) because 3 views claimed a broken handle that is not there.",
+ "vlm_takeaway": "Agreement across views turned a hallucinated “broken handle” into NOT ASSESSABLE, not a false FAIL.",
+ "report_rows": [
+  [
+   "Check",
+   "Verdict",
+   "Standard"
+  ],
+  [
+   "Door width ≥ 815 mm (auto)",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 404.2.3"
+  ],
+  [
+   "Door width ≥ 815 mm (clicked)",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 404.2.3"
+  ],
+  [
+   "Door height ≥ 2030 mm (auto)",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 307.4"
+  ],
+  [
+   "Door height ≥ 2030 mm (clicked)",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 307.4"
+  ],
+  [
+   "Handle ≥ 865 mm",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 404.2.7"
+  ],
+  [
+   "Handle ≤ 1220 mm",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 404.2.7"
+  ],
+  [
+   "Aisle ≥ 915 mm",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "ADA 403.5.1"
+  ],
+  [
+   "No exposed wiring",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "NSPIRE"
+  ],
+  [
+   "No trip hazard",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "NSPIRE"
+  ],
+  [
+   "No wall holes",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "NSPIRE"
+  ],
+  [
+   "Ceiling intact",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "NSPIRE"
+  ],
+  [
+   "No damp or stains",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "NSPIRE (verify)"
+  ],
+  [
+   "Door undamaged",
+   {
+    "text": "NOT ASSESSABLE",
+    "options": {
+     "bold": true,
+     "color": "B26A00"
+    }
+   },
+   "NSPIRE"
+  ],
+  [
+   "Exit not blocked",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "Fire code"
+  ],
+  [
+   "Exit sign visible",
+   {
+    "text": "PASS",
+    "options": {
+     "bold": true,
+     "color": "0E8C8C"
+    }
+   },
+   "Fire code"
+  ]
+ ],
+ "report_title": "Classroom exit door",
+ "report_summary": [
+  [
+   7,
+   "PASS",
+   "teal"
+  ],
+  [
+   0,
+   "FAIL",
+   "red"
+  ],
+  [
+   8,
+   "NOT ASSESSABLE",
+   "amber"
+  ]
+ ]
+}
