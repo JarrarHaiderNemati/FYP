@@ -109,7 +109,7 @@ mode = st.sidebar.radio('Mode', ['Review a run', 'Process a new video'])
 
 if mode == 'Process a new video':
     st.header('Process a new walkthrough video')
-    st.markdown('Film with the **1× lens**, phone upright, walking slowly around the room (not turning on the spot), '
+    st.markdown('Film with the **0.5× (wide) lens** indoors, phone upright, walking slowly around the room (not turning on the spot), '
                 '30–60 s, nobody in the shot. Copy the original file — not via WhatsApp.')
     upload = st.file_uploader('Video file', type=['mov', 'mp4', 'm4v'])
     c1, c2, c3 = st.columns(3)
